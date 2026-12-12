@@ -1,6 +1,6 @@
 # Lunchly rebuild — working plan
 
-**Status: shipped locally, deploy pending** · Dec 13, 2026
+**Status: shipped and live** · Dec 13, 2026
 **Decision:** one perfect loop, presented beautifully. The scanner is the product; the weekly plan is the second act that uses its answers. Mock where it helps the demo, but never call a mock “AI”.
 
 Live target: <https://lunchly-flax.vercel.app> · Repo: <https://github.com/Abhinav-Prabhakar/Lunchly>
@@ -67,9 +67,9 @@ Portfolio-first: every screen looks intentional, works at 390px, and survives a 
 - [x] No AI key → `/api/health` reports `ai:false`; analyze/plan return 503 with friendly copy
 - [x] 390px and 1440px screenshots captured; `scrollWidth === innerWidth` at 390px
 - [x] `npx tsc --noEmit`, `npm run lint`, `npm run build`
-- [ ] Vercel env set, production deploy verified
+- [x] Vercel env set; production deploy verified (`/api/health` → `ai:true`; real scan 200 in 4.3s; plan 200 in 3.2s)
 - [x] README with badges + screenshots
-- [ ] Commit + push
+- [x] Commit + push (`1c3eebc`)
 
 ## AI setup
 
@@ -82,8 +82,10 @@ Portfolio-first: every screen looks intentional, works at 390px, and survives a 
 
 Cream `#faf7ec`, forest `#0b6b2e`, sunny yellow `#f7e34a`, warm white cards, 24–32px radii. Fraunces display, Inter body, custom SVG icon set. The score is the hero; everything else stays quiet.
 
-## Remaining
+## Live verification
 
-1. Link the existing Vercel project, set `GEMINI_API_KEY` / `GEMINI_MODEL`, deploy.
-2. Verify production `/api/health`, a real scan and the plan.
-3. Commit + push with screenshots and this log.
+- Production URL: <https://lunchly-flax.vercel.app>
+- `/api/health` → `{"ok":true,"ai":true,"model":"gemini-3.1-flash-lite"}`
+- Real sample photo → HTTP 200 in 4.3s, 6 foods, score 90, sesame warning
+- Plan → HTTP 200 in 3.2s, five days, 21 shopping items, local sesame guardrail flagged Thursday's hummus
+- Production page: fonts loaded, `scrollWidth === 1440`, title set correctly
