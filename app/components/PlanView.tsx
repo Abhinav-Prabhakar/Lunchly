@@ -446,12 +446,16 @@ export function PlanView() {
               </ul>
             </div>
           ) : (
-            profile && (
+            (plan.demo || profile) && (
               <p className="flex items-start gap-2 px-1 text-xs leading-relaxed text-on-surface-variant">
                 <Icon name="shield" size={14} className="mt-0.5 shrink-0 text-primary" />
-                Checked against {profile.name}&apos;s allergies
-                {profile.nutFreeSchool ? " and the nut-free school rule" : ""} —
-                no conflicts in this week.
+                Checked against{" "}
+                {plan.demo ? "the sample family's" : `${warningProfile.name}'s`}{" "}
+                allergies
+                {warningProfile.nutFreeSchool
+                  ? " and the nut-free school rule"
+                  : ""}{" "}
+                — no conflicts in this week.
               </p>
             )
           )}
