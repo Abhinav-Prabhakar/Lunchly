@@ -1,10 +1,57 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
-import { ToastProvider } from "./components/ToastProvider";
+import { AppShell } from "./components/AppShell";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+  axes: ["SOFT", "WONK", "opsz"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Lunchly - Smart Lunch Planning",
-  description: "AI-powered lunchbox analysis, weekly meal planning, and smart food swaps for families.",
+  metadataBase: new URL("https://lunchly-flax.vercel.app"),
+  title: {
+    default: "Lunchly — know what comes home",
+    template: "%s · Lunchly",
+  },
+  description:
+    "Photograph a lunchbox and get a score, the foods most likely to come home untouched, and a five-day plan that fits the child.",
+  applicationName: "Lunchly",
+  keywords: [
+    "lunchbox",
+    "school lunch",
+    "meal planning",
+    "kids nutrition",
+    "lunch ideas",
+  ],
+  openGraph: {
+    title: "Lunchly — know what comes home",
+    description:
+      "One photo. A score, the likely leftovers, and a week of lunches that actually get eaten.",
+    type: "website",
+    siteName: "Lunchly",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Lunchly — know what comes home",
+    description:
+      "One photo. A score, the likely leftovers, and a week of lunches that actually get eaten.",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#faf7ec",
 };
 
 export default function RootLayout({
@@ -13,19 +60,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="antialiased">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-        />
-      </head>
-      <body className="min-h-full flex flex-col bg-surface text-on-surface font-body">
-        <ToastProvider>{children}</ToastProvider>
+    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
+      <body className="font-sans">
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );
